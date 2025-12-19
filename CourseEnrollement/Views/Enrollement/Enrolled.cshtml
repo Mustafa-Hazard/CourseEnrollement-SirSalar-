@@ -1,0 +1,17 @@
+﻿<h2>@ViewData[index: "Title"]</h2>
+
+<form asp-action="Enroll" method="post">
+    <input type="hidden" name="studentId" vaalue="@ViewBag.StudentId" />
+
+    <label>Select Course</label>
+    <select name="courseId" class="form-control">
+        @foreach (var c in ViewBag.Courses)
+        {
+            <option value="@c.Id">@c.Title</option>
+        }
+    </select>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Enroll</button>
+
+</form>
